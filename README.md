@@ -14,8 +14,10 @@ and the brief can only say what the numbers say.
 Built for **Long Tail: a Coingecko API Hackathon on Solana** (Coingecko API × Superteam,
 1–15 December 2026), track **AI Agents with Coingecko Data**.
 
-- Live demo: `https://longtail-scout.workers.dev` (Cloudflare Worker + static dashboard)
-- Demo video: `docs/demo.mp4`
+- Live demo: `https://2010180016y-netizen.github.io/longtail-scout/` (static edition — the same
+  engine runs in the browser). The Cloudflare Worker edition in `worker/` serves the same
+  API (`wrangler deploy`).
+- Demo video (60 s, real screen recording): `https://2010180016y-netizen.github.io/longtail-scout/demo.mp4`
 - Submitted project: `https://github.com/2010180016y-netizen/longtail-scout`
 
 ## What it does
