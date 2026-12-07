@@ -115,6 +115,10 @@ node --test tests/worker/radar.test.mjs   # same cases against the edge port (No
   no contract-level checks; the flags exist to say so.
 - CoinGecko's keyless tier rate-limits by IP. The client waits and falls back to a cached
   snapshot rather than pretending the data is live.
+- Top-10 holder concentration comes from `getTokenLargestAccounts`, which public RPCs treat
+  as an indexed call: publicnode wants a personal token for it and mainnet-beta rate-limits
+  it. Mint and freeze authority are always read; when the holder call is refused the panel
+  says so instead of showing a number it does not have.
 - Not investment advice.
 
 ## License

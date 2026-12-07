@@ -23,7 +23,7 @@ INJECT = """
   const install = () => {
   const style = document.createElement('style');
   style.textContent = `
-   #demo-cursor{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;
+   #demo-cursor{position:fixed;left:-40px;top:-40px;width:18px;height:18px;border-radius:50%;
      border:2px solid #c8ff4d;background:rgba(200,255,77,.25);pointer-events:none;z-index:99999;
      transform:translate(-50%,-50%);transition:width .12s,height .12s;box-shadow:0 0 18px rgba(200,255,77,.5)}
    #demo-cursor.click{width:30px;height:30px;background:rgba(200,255,77,.45)}

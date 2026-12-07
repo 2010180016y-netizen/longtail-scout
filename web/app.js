@@ -104,7 +104,7 @@ async function selectDetail(s) {
         row("freeze authority", !!oc.freeze_authority) +
         (oc.holders_available && oc.top10_holder_pct != null
           ? `<li><span>top-10 holders</span><span class="pts">${oc.top10_holder_pct}%</span></li>`
-          : "") +
+          : `<li><span>top-10 holders</span><span class="pts">public RPC does not index holders</span></li>`) +
         `</ul>`;
     } else if (oc.mint) {
       ocHtml = `<p class="muted" style="margin-top:16px">Solana mint found; RPC check did not complete (${esc(
