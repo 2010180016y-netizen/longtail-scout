@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Long Tail Scout — an agent for the tokens nobody screens</title>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="grain"></div>
+<header class="top">
+  <div class="brand">
+    <span class="dot"></span>
+    <h1>Long Tail Scout</h1>
+    <span class="tag">Coingecko data · Solana long tail</span>
+  </div>
+  <button id="scan" class="scan">Run scan</button>
+</header>
+
+<section class="digest" id="digest">
+  <div class="cell"><label>universe</label><b id="d-universe">—</b></div>
+  <div class="cell"><label>long-tail candidates</label><b id="d-cand">—</b></div>
+  <div class="cell"><label>advancers</label><b id="d-adv">—</b></div>
+  <div class="cell"><label>median 24h</label><b id="d-med">—</b></div>
+  <div class="cell"><label>breadth</label><b id="d-breadth">—</b></div>
+</section>
+
+<main>
+  <div class="table-wrap">
+    <table id="radar">
+      <thead>
+        <tr>
+          <th class="num">#</th><th>token</th><th class="num">score</th>
+          <th class="num">price</th><th class="num">24h</th><th class="num">7d</th>
+          <th class="num">cap</th><th class="num">turnover</th><th>flags</th>
+        </tr>
+      </thead>
+      <tbody id="rows"><tr><td colspan="9" class="empty">Scanning the long tail…</td></tr></tbody>
+    </table>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="panel-head">
+      <h2 id="p-title">Pick a token</h2>
+      <span id="p-score" class="badge">—</span>
+    </div>
+    <div id="p-body" class="panel-body">
+      <p class="muted">Every signal opens an agent brief built from the same numbers
+      that produced the score. Nothing here is investment advice.</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <span id="meta">source: coingecko /coins/markets (category=solana-ecosystem)</span>
+  <span class="warn">Not investment advice. Verify contracts and liquidity before acting.</span>
+</footer>
+<script src="./app.js"></script>
+</body>
+</html>

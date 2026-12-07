@@ -1,0 +1,11 @@
+{
+  "name": "longtail-scout",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/health"]
+  },
+  "observability": { "enabled": true }
+}

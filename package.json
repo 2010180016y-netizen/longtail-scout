@@ -1,0 +1,16 @@
+{
+  "name": "longtail-scout",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Long-tail Solana screener with an auditable score, on-chain rug checks and a deterministic agent brief.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test:worker": "node --test tests/worker/radar.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
