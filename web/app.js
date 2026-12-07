@@ -69,6 +69,10 @@ async function select(s, tr) {
   document.querySelectorAll("tbody tr.active").forEach((r) => r.classList.remove("active"));
   tr.classList.add("active");
   current = s;
+  await selectDetail(s);
+}
+
+async function selectDetail(s) {
   $("p-title").textContent = s.name + " · " + s.symbol;
   $("p-score").textContent = s.score.toFixed(0);
   $("p-body").innerHTML =
@@ -77,8 +81,15 @@ async function select(s, tr) {
     '<p class="muted">Writing the brief and checking the Solana mint…</p>';
 
   try {
-    const r = await fetch(`/api/brief/${s.coin_id}`, { method: "POST" });
-    const j = await r.json();
+    let j;
+    try {
+      const r = await fetch(`/api/brief/${s.coin_id}`, { method: "POST" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      j = await r.json();
+    } catch (apiErr) {
+      const engine = await loadEngine();
+      j = await engine.briefStatic(s.coin_id, s);
+    }
     const sig = j.signal || s;
     const oc = sig.onchain || {};
     let ocHtml = "";
@@ -117,9 +128,17 @@ async function scan() {
   $("rows").innerHTML = '<tr><td colspan="9" class="empty">Scanning the Solana universe…</td></tr>';
   const started = performance.now();
   try {
-    const r = await fetch("/api/radar?top=12");
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    const j = await r.json();
+    let j;
+    try {
+      const r = await fetch("/api/radar?top=12");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      j = await r.json();
+    } catch (apiErr) {
+      // Static hosting (GitHub Pages): no Worker behind the page, so the same
+      // engine runs in the browser straight against CoinGecko.
+      const engine = await loadEngine();
+      j = await engine.scanStatic();
+    }
     renderDigest(j.digest);
     renderRows(j.signals);
     const ms = Math.round(performance.now() - started);
@@ -146,3 +165,11 @@ async function scan() {
 
 $("scan").addEventListener("click", scan);
 scan();
+
+// --- static hosting path -------------------------------------------------
+// When /api/* is not there (GitHub Pages), the same engine runs in the browser.
+let enginePromise = null;
+function loadEngine() {
+  enginePromise ||= import("./static_engine.js");
+  return enginePromise;
+}
