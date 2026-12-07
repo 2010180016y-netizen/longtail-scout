@@ -68,7 +68,7 @@ Why it fits the AI-agents track:
 - Tally API-access form: **blocked** — it requires the Superteam Earn profile URL (field ④),
   and Earn sign-up failed in this session ("Google sign-in failed", "error while validating
   your email"); needs a human sign-in or a retry later. Everything else in the form is
-  ready (name Hoegi Kim, hoiki0808@gmail.com, X @horizonly08, GitHub
+  ready (name Hoegi Kim, the hoiki0808 Gmail account, X @horizonly08, GitHub
   @2010180016y-netizen, Korea).
 - Superteam Earn project submission: same account dependency; not started.
 
